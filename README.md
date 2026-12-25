@@ -30,6 +30,18 @@ Full table: [`data/processed/district_summary.csv`](data/processed/district_summ
 
 ![Daily heatmap](figures/03_daily_heatmap.png)
 
+## Health burden (screening estimate)
+
+About **144,000 deaths a year in Punjab** are linked to long-term PM2.5 (risk-model range 114,000 to 171,000), roughly one in
+three non-communicable disease deaths. **This is a modelled estimate, not a count of recorded deaths**, and other
+published methods would give about half as many. Method, sources, a check against government stations and limits:
+[`docs/health_burden.md`](docs/health_burden.md)
+
+| | |
+|---|---|
+| ![Risk map](figures/05_health_risk_map.png) | ![Top 10](figures/06_deaths_top10.png) |
+| ![Scenarios](figures/07_cleaner_air_scenarios.png) | ![By month](figures/08_pm25_by_month.png) |
+
 ## Data
 
 | Data | Source | Notes |
@@ -50,9 +62,8 @@ Each district is represented by the model value at its **geographic centre point
 
 ## Proposed next steps (NOT done yet)
 
-- Population-weighted exposure using 2023 census district populations.
-- A rough estimate of attributable health burden using a published concentration-response function, clearly labelled as an estimate.
-- Validation against ground monitors (e.g. Punjab EPD or other public stations) where data are available.
+- District death rates and age structure instead of one national rate.
+- A fuller check against ground monitors, month by month (only January to June 2026 averages are compared so far).
 
 ## How to run
 
@@ -60,7 +71,8 @@ Each district is represented by the model value at its **geographic centre point
 pip install -r requirements.txt
 python src/boundaries.py     # downloads boundaries, writes district centre points
 python src/fetch_pm25.py     # optional: refresh PM2.5 from Open-Meteo
-python src/analysis.py       # writes the summary table and the four figures
+python src/analysis.py       # writes the summary table and the first four figures
+python src/health_burden.py  # health burden tables and figures 05 to 08
 ```
 
 ## Repository structure
@@ -72,6 +84,8 @@ data/processed/district_summary.csv       per-district results
 src/boundaries.py                         boundaries and centre points
 src/fetch_pm25.py                         data download from Open-Meteo
 src/analysis.py                           summary and figures
+src/health_burden.py                      health burden estimate
+docs/health_burden.md                     method, sources and limits
 figures/                                  PNG charts and map
 ```
 
