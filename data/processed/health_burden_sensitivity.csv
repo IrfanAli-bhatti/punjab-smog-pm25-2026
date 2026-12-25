@@ -1,0 +1,6 @@
+choice,deaths_per_year
+Main estimate,143779.0
+PM2.5 20% lower than the model,127545.0
+PM2.5 20% higher than the model,157026.0
+Baseline = all non-injury deaths at age 25+,176779.0
+"WHO-review risk (1.095 per 10), all non-injury deaths 25+",221139.0
